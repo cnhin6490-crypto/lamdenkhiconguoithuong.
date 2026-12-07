@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>🎄 Đề đóm Giáng Sinh - Học vui nha</title>
+  <meta name="description" content="Ứng dụng ôn tập Sinh học 12 theo chủ đề Giáng Sinh ấm cúng với giao diện Optical Liquid Glass, Dynamic Island và trình phát nhạc nền." />
+  <meta property="og:title" content="🎄 Đề đóm Giáng Sinh - Học vui nha" />
+  <meta property="og:description" content="Ôn tập Sinh học 12 mùa Giáng Sinh ấm áp với cây thông tiến độ, thi thử, đồng hồ Pomodoro và nhạc Noel." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Be Vietnam Pro', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <!-- Vivid-Soft 6s Drifting Wallpaper + Aurora Curtains WebGL + Subtle Film Grain -->
+  <div class="cozy-wallpaper" aria-hidden="true"></div>
+  <div id="aurora-bg" aria-hidden="true"></div>
+  <div class="film-grain-overlay" aria-hidden="true"></div>
+
+  <!-- 3D Parallax Snowy Alpine Mountains & Pine Forest -->
+  <div id="mountain-3d-stage" class="mountain-3d-stage" aria-hidden="true">
+    <div id="mountain-far" class="mountain-layer mountain-far">
+      <svg viewBox="0 0 1440 240" preserveAspectRatio="none">
+        <path fill="currentColor" d="M0,240 L0,145 L130,68 L260,152 L420,46 L590,155 L740,62 L910,150 L1080,38 L1260,142 L1440,78 L1440,240 Z"/>
+        <path fill="rgba(255,255,255,0.42)" d="M130,68 L175,95 L146,98 L130,86 L108,100 L94,92 Z M420,46 L472,82 L440,86 L420,72 L392,88 L374,80 Z M1080,38 L1132,76 L1098,79 L1080,66 L1052,82 L1035,74 Z"/>
+      </svg>
+    </div>
+    <div id="mountain-mid" class="mountain-layer mountain-mid">
+      <svg viewBox="0 0 1440 190" preserveAspectRatio="none">
+        <path fill="currentColor" d="M0,190 L0,122 L170,56 L340,130 L510,70 L680,136 L860,52 L1030,128 L1210,64 L1360,118 L1440,88 L1440,190 Z"/>
+        <path fill="rgba(255,255,255,0.48)" d="M170,56 L208,82 L182,84 L170,74 L148,86 L136,78 Z M860,52 L904,80 L876,83 L860,72 L836,84 L822,76 Z"/>
+      </svg>
+    </div>
+    <div id="mountain-near" class="mountain-layer mountain-near">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path fill="currentColor" d="M0,120 L0,84 L28,50 L54,84 L82,54 L110,88 L145,38 L178,86 L212,60 L245,92 L290,34 L332,88 L376,56 L418,92 L462,42 L505,88 L552,60 L594,94 L640,40 L682,88 L730,54 L774,90 L822,36 L866,86 L914,58 L956,92 L1004,42 L1046,88 L1094,56 L1138,90 L1184,38 L1228,88 L1278,56 L1320,90 L1366,44 L1406,86 L1440,66 L1440,120 Z"/>
+        <rect x="256" y="96" width="16" height="12" rx="1" fill="#451a03"/>
+        <polygon points="253,96 264,87 275,96" fill="#7f1d1d"/>
+        <rect x="261" y="100" width="5" height="5" fill="#fde047"/>
+        <rect x="1142" y="95" width="16" height="12" rx="1" fill="#451a03"/>
+        <polygon points="1139,95 1150,86 1161,95" fill="#7f1d1d"/>
+        <rect x="1147" y="99" width="5" height="5" fill="#fde047"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Icon Snowflakes Canvas & Confetti -->
+  <canvas id="snow-canvas" class="fixed inset-0 z-20 pointer-events-none" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" class="fixed inset-0 z-[92] pointer-events-none" aria-hidden="true"></canvas>
+
+  <!-- Flying Santa Sleigh Full of Gifts -->
+  <div id="santa-sky-layer" class="santa-sky-layer" aria-hidden="true">
+    <div id="santa-sleigh-craft" class="santa-sleigh-craft">
+      <span>🦌🦌</span>
+      <span>🛷</span>
+      <span>🎅🏻</span>
+      <span>🎁🎁</span>
+    </div>
+  </div>
+
+  <!-- Fairy Lights Ribbon -->
+  <div id="fairy-lights" class="fairy-lights" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       DYNAMIC ISLAND (Compact / Mini / Toast + Expanded 3-Tab Hub)
+       ====================================================================== -->
+  <div id="island-backdrop" class="island-backdrop"></div>
+  <div class="dynamic-island-wrap">
+    <audio id="study-audio" preload="metadata" class="hidden"></audio>
+
+    <aside id="dynamic-island" class="dynamic-island" aria-label="Dynamic Island điều khiển nhanh">
+      <div id="island-compact" class="island-compact" role="button" tabindex="0" aria-expanded="false" aria-controls="island-sheet">
+        <div class="island-compact-main flex items-center gap-2 min-w-0 flex-1">
+          <div id="island-vinyl-mini" class="island-vinyl-mini" aria-hidden="true"></div>
+          <div class="min-w-0 flex-1">
+            <p id="island-primary-text" aria-live="polite" class="island-primary-text text-[11px] sm:text-xs font-semibold leading-tight text-white">Nhạc Noel</p>
+            <p id="island-sub-text" class="island-hide-mini island-hide-toast truncate text-[10px] text-white/85 font-mono-num leading-tight">0/105 câu</p>
+          </div>
+        </div>
+
+        <div class="island-compact-actions flex items-center gap-1 flex-shrink-0">
+          <div id="island-eq" class="eq-bars island-hide-toast mr-0.5" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <span id="island-timer-pill" class="hidden island-hide-toast px-2 py-0.5 rounded-full bg-amber-500/25 text-amber-200 text-[10px] font-mono-num font-bold">00:00</span>
+          <button id="btn-island-play" type="button" class="island-hide-mini island-hide-toast w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 items-center justify-center text-[11px] transition cursor-pointer" title="Phát / Tạm dừng nhạc" aria-label="Phát hoặc tạm dừng nhạc">
+            ▶
+          </button>
+          <button id="btn-island-minimize" type="button" class="island-hide-mini island-hide-toast w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 items-center justify-center text-[11px] transition cursor-pointer" title="Thu nhỏ thành viên mini" aria-label="Thu nhỏ Dynamic Island">
+            —
+          </button>
+          <button id="btn-island-toggle" type="button" class="island-hide-toast w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-[11px] transition cursor-pointer" title="Mở rộng Dynamic Island" aria-label="Mở rộng Dynamic Island">
+            <svg id="island-chevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Expanded 3-Tab Sheet -->
+    <section id="island-sheet" data-lenis-prevent class="island-sheet" role="dialog" aria-modal="false" aria-label="Bảng điều khiển Dynamic Island" aria-hidden="true">
+      <div class="island-sheet-header flex items-center justify-between gap-2 px-3.5 pt-3 pb-2">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <div id="sheet-vinyl-mini" class="island-vinyl-mini is-small" aria-hidden="true"></div>
+          <div class="min-w-0 flex-1">
+            <p id="sheet-header-title" class="text-xs font-bold text-white truncate">♪ Chẳng Giống Giáng Sinh</p>
+            <p id="sheet-header-sub" class="text-[10px] text-white/65 font-mono-num truncate">Dynamic Island · Noel Sinh Học</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button id="btn-sheet-play" type="button" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-[11px] text-white transition cursor-pointer" title="Phát / Tạm dừng nhạc" aria-label="Phát hoặc tạm dừng nhạc">
+            ▶
+          </button>
+          <button id="btn-sheet-close" type="button" class="w-7 h-7 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition cursor-pointer" title="Thu gọn Dynamic Island" aria-label="Thu gọn Dynamic Island">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 15l7-7 7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="px-3.5 pb-3.5 space-y-3">
+        <!-- Sliding Tab Bar -->
+        <div class="island-tab-bar relative grid grid-cols-3 p-1 rounded-2xl bg-white/10 text-xs font-semibold">
+          <span id="island-tab-indicator" class="island-tab-indicator" aria-hidden="true"></span>
+          <button type="button" data-island-tab="music" class="island-tab-btn relative z-10 py-1.5 px-2 rounded-xl text-white transition-colors duration-200 cursor-pointer whitespace-nowrap">🎵 Âm nhạc</button>
+          <button type="button" data-island-tab="settings" class="island-tab-btn relative z-10 py-1.5 px-2 rounded-xl text-white/75 hover:text-white transition-colors duration-200 cursor-pointer whitespace-nowrap">⚙️ Cài đặt</button>
+          <button type="button" data-island-tab="study" class="island-tab-btn relative z-10 py-1.5 px-2 rounded-xl text-white/75 hover:text-white transition-colors duration-200 cursor-pointer whitespace-nowrap">⏱️ Học & Giờ</button>
+        </div>
+
+        <div class="island-panels-viewport overflow-hidden">
+          <!-- TAB 1: MUSIC & FIREPLACE -->
+          <div id="island-panel-music" class="island-tab-panel space-y-3">
+            <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-white/10 border border-white/15">
+              <div id="vinyl-turntable" class="vinyl-turntable">
+                <div id="vinyl-disc" class="vinyl-disc">
+                  <div class="vinyl-center-label">🎄</div>
+                </div>
+                <svg class="vinyl-arm" viewBox="0 0 28 42" fill="none" aria-hidden="true">
+                  <circle cx="22" cy="6" r="4" fill="#d6c2ae" stroke="#1e1512" stroke-width="1.5"/>
+                  <path d="M22 8 L17 28 L12 36" stroke="#f5deb3" stroke-width="2.2" stroke-linecap="round"/>
+                  <rect x="9" y="34" width="5" height="6" rx="1.5" transform="rotate(20 11 37)" fill="#f43f5e"/>
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p id="music-track-index" class="text-[10px] uppercase tracking-wider text-amber-300 font-mono-num">Bài 1 / 14</p>
+                <p id="music-track-name" class="text-sm font-bold text-white truncate">Chẳng Giống Giáng Sinh</p>
+                <div class="mt-2 flex items-center gap-2">
+                  <span id="music-current-time" class="text-[10px] font-mono-num text-white/70">0:00</span>
+                  <input id="music-seek" type="range" min="0" max="100" value="0" class="glass-range flex-1" aria-label="Tua nhạc" />
+                  <span id="music-duration" class="text-[10px] font-mono-num text-white/70">0:00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button id="btn-music-random" type="button" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-semibold transition cursor-pointer">🔀 Ngẫu nhiên</button>
+                <button id="btn-music-loop" type="button" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-semibold transition cursor-pointer">🔁 Lặp</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-music-prev" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm transition cursor-pointer" aria-label="Bài trước">⏮</button>
+                <button id="btn-music-main-play" type="button" class="w-10 h-10 rounded-full bg-gradient-to-br from-rose-500 to-amber-500 text-white shadow-md flex items-center justify-center text-sm font-bold cursor-pointer" aria-label="Phát hoặc tạm dừng">▶</button>
+                <button id="btn-music-next" type="button" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm transition cursor-pointer" aria-label="Bài tiếp theo">⏭</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div class="flex items-center gap-2 px-3 py-2 rounded-2xl bg-white/10 border border-white/15">
+                <span class="text-xs" aria-hidden="true">🔊</span>
+                <input id="music-volume" type="range" min="0" max="1" step="0.02" value="0.75" class="glass-range flex-1" aria-label="Âm lượng nhạc" />
+              </div>
+              <button id="btn-fireplace" type="button" aria-pressed="false" class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-semibold transition cursor-pointer">
+                <span>🔥 Lò sưởi</span>
+                <span id="fireplace-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-white/15">Tắt</span>
+              </button>
+            </div>
+
+            <div class="max-h-36 overflow-y-auto custom-scrollbar rounded-2xl bg-black/25 border border-white/10 p-1.5 space-y-1" id="music-playlist-list" data-lenis-prevent></div>
+          </div>
+
+          <!-- TAB 2: SETTINGS -->
+          <div id="island-panel-settings" data-lenis-prevent class="island-tab-panel hidden space-y-2.5 max-h-[58vh] overflow-y-auto custom-scrollbar pr-0.5">
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <button id="btn-theme-toggle" type="button" class="flex items-center justify-between p-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold transition cursor-pointer">
+                <span id="theme-label">🌙 Đêm ấm áp</span>
+                <span class="text-[10px] opacity-75">Đổi</span>
+              </button>
+              <button id="btn-toggle-aurora" type="button" class="flex items-center justify-between p-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold transition cursor-pointer">
+                <span>🌌 Cực quang</span>
+                <span id="aurora-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200">Bật</span>
+              </button>
+              <button id="btn-toggle-snow-quick" type="button" class="flex items-center justify-between p-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold transition cursor-pointer">
+                <span>❄️ Tuyết rơi</span>
+                <span id="snow-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200">Bật</span>
+              </button>
+              <button id="btn-toggle-santa" type="button" class="flex items-center justify-between p-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold transition cursor-pointer">
+                <span>🎅 Ông già Noel</span>
+                <span id="santa-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200">Bật</span>
+              </button>
+              <button id="btn-toggle-lights" type="button" class="col-span-2 flex items-center justify-between p-2.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold transition cursor-pointer">
+                <span>💡 Đèn dây Noel</span>
+                <span id="lights-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/30 text-emerald-200">Bật</span>
+              </button>
+            </div>
+
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-3 space-y-2.5 text-xs">
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <span>Âm thanh khi chọn đáp án</span>
+                <input id="setting-sfx" type="checkbox" checked class="accent-sky-400 w-4 h-4 cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <span>Rung nhẹ & hiệu ứng chạm (Mobile)</span>
+                <input id="setting-haptic" type="checkbox" checked class="accent-sky-400 w-4 h-4 cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <span>Tự thu nhỏ Dynamic Island khi cuộn</span>
+                <input id="setting-auto-mini" type="checkbox" checked class="accent-sky-400 w-4 h-4 cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <span>Tự chuyển câu sau khi trả lời</span>
+                <input id="setting-auto-next" type="checkbox" class="accent-sky-400 w-4 h-4 cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <span>Hiện lời nhắn đúng / sai</span>
+                <input id="setting-explain-toast" type="checkbox" checked class="accent-sky-400 w-4 h-4 cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <span>Chọn bài ngẫu nhiên khi mở trang</span>
+                <input id="setting-random-track" type="checkbox" checked class="accent-sky-400 w-4 h-4 cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <span>Phím tắt (A/B/C/D, ←/→, Ctrl+K)</span>
+                <input id="setting-shortcuts" type="checkbox" checked class="accent-sky-400 w-4 h-4 cursor-pointer" />
+              </label>
+              <label class="flex items-center justify-between gap-3 cursor-pointer">
+                <span>Vuốt trái / phải chuyển câu (Mobile)</span>
+                <input id="setting-swipe" type="checkbox" checked class="accent-sky-400 w-4 h-4 cursor-pointer" />
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 gap-2">
+              <button id="btn-open-onboarding-settings" type="button" class="w-full py-2 rounded-xl bg-white/12 hover:bg-white/22 border border-white/20 text-white text-xs font-semibold transition cursor-pointer">
+                📖 Xem lại hướng dẫn nhanh
+              </button>
+              <button id="btn-clear-progress" type="button" class="w-full py-2 rounded-xl bg-rose-500/25 hover:bg-rose-500/40 border border-rose-400/35 text-rose-100 text-xs font-semibold transition cursor-pointer">
+                🗑️ Xóa toàn bộ tiến độ đã lưu
+              </button>
+            </div>
+          </div>
+
+          <!-- TAB 3: STUDY STATS + ACTIVE JUMP STRIP + DUAL TIMER + TOOLS -->
+          <div id="island-panel-study" data-lenis-prevent class="island-tab-panel hidden space-y-2.5 text-xs max-h-[62vh] overflow-y-auto custom-scrollbar pr-0.5">
+            <!-- Active Session Strip (Shown during Study/Exam Focus) -->
+            <div id="island-active-strip" class="hidden rounded-2xl bg-white/12 border border-white/20 p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span id="island-session-badge" class="font-bold text-amber-200 truncate">✨ Đang học · Focus</span>
+                <button id="btn-island-change-setup" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-semibold cursor-pointer shrink-0">⚙️ Đổi bài</button>
+              </div>
+              <div id="island-nav-grid" data-lenis-prevent class="grid grid-cols-7 gap-1 max-h-28 overflow-y-auto custom-scrollbar pr-0.5"></div>
+              <div class="flex items-center gap-1.5">
+                <button id="btn-island-submit-exam" type="button" class="hidden flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold shadow-md cursor-pointer">✅ Nộp bài & Chấm điểm</button>
+                <button id="btn-island-toggle-layout" type="button" class="flex-1 py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold cursor-pointer">📋 Dạng danh sách</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded-2xl bg-white/10 border border-white/15">
+                <p class="text-[10px] text-white/70">Đã làm</p>
+                <p id="island-stat-done" class="font-mono-num text-sm font-bold text-white mt-0.5">0/105</p>
+              </div>
+              <div class="p-2 rounded-2xl bg-white/10 border border-white/15">
+                <p class="text-[10px] text-white/70">Đúng</p>
+                <p id="island-stat-correct" class="font-mono-num text-sm font-bold text-emerald-300 mt-0.5">0</p>
+              </div>
+              <div class="p-2 rounded-2xl bg-white/10 border border-white/15">
+                <p class="text-[10px] text-white/70">Chính xác</p>
+                <p id="island-stat-pct" class="font-mono-num text-sm font-bold text-amber-300 mt-0.5">0%</p>
+              </div>
+            </div>
+
+            <!-- Dual Study Timer: Đếm giờ học / Pomodoro -->
+            <div class="rounded-2xl bg-white/10 border border-white/15 p-3 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="sliding-seg-bar bg-black/25 flex-1">
+                  <span id="timer-seg-indicator" class="sliding-seg-indicator bg-white/20" aria-hidden="true"></span>
+                  <button id="btn-timer-mode-stopwatch" type="button" class="relative z-10 py-1 px-2 rounded-lg font-semibold text-white cursor-pointer">⏱ Đếm giờ học</button>
+                  <button id="btn-timer-mode-pomodoro" type="button" class="relative z-10 py-1 px-2 rounded-lg font-semibold text-white/70 cursor-pointer">🍅 Pomodoro</button>
+                </div>
+                <span id="today-study-minutes" class="font-mono-num text-[10px] text-emerald-300 font-bold shrink-0">Hôm nay: 0p</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <p id="study-timer-phase" class="text-[10px] uppercase tracking-wider text-amber-300 font-semibold">Đếm thời gian học</p>
+                  <p id="study-timer-readout" class="font-mono-num text-2xl font-bold text-white leading-tight">00:00</p>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button id="btn-study-timer-toggle" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/85 hover:bg-amber-500 text-slate-950 font-bold cursor-pointer">▶ Bắt đầu</button>
+                  <button id="btn-study-timer-reset" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold cursor-pointer" title="Đặt lại đồng hồ">↺</button>
+                </div>
+              </div>
+
+              <div id="pomodoro-preset-wrap" class="hidden items-center justify-between gap-2 pt-1 border-t border-white/10">
+                <span class="text-[10px] text-white/70">Chu kỳ Pomodoro:</span>
+                <div class="flex items-center gap-1.5">
+                  <button id="btn-pomo-25" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/40 border border-rose-300/40 text-white font-mono-num font-bold cursor-pointer">25/5</button>
+                  <button id="btn-pomo-50" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 font-mono-num font-bold cursor-pointer">50/10</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-island-mode-practice" type="button" class="py-2 px-3 rounded-xl bg-emerald-500/30 border border-emerald-400/45 font-semibold text-white transition cursor-pointer">✨ Luyện tập</button>
+              <button id="btn-island-mode-exam" type="button" class="py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 font-semibold text-white transition cursor-pointer">⏱️ Thi thử</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-1.5">
+              <button id="btn-open-search-island" type="button" class="min-h-[42px] py-2 px-1.5 rounded-xl bg-white/10 hover:bg-white/20 font-semibold transition cursor-pointer">🔍 Tìm</button>
+              <button id="btn-open-tree-island" type="button" class="min-h-[42px] py-2 px-1.5 rounded-xl bg-white/10 hover:bg-white/20 font-semibold transition cursor-pointer">🎄 Cây & Quà</button>
+              <button id="btn-open-today-island" type="button" class="min-h-[42px] py-2 px-1.5 rounded-xl bg-white/10 hover:bg-white/20 font-semibold transition cursor-pointer">📊 Hôm nay</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="btn-island-go-home" type="button" class="flex-1 min-h-[42px] py-2 rounded-xl bg-white/10 hover:bg-white/20 font-semibold transition cursor-pointer">🏠 Trang chủ</button>
+              <button id="btn-island-go-study" type="button" class="flex-1 min-h-[42px] py-2 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 text-white font-semibold transition cursor-pointer">📖 Vào học ngay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ======================================================================
+       STAGE DEPTH WRAPPER (Scales gently on iOS sheet open; fixed overlays sit outside)
+       ====================================================================== -->
+  <div id="app-stage-wrap" class="relative z-40">
+    <main class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-16 sm:pt-20 pb-10 sm:pb-16 space-y-5">
+
+      <!-- ==================== VIEW 1: MAIN MENU (HOME) ==================== -->
+      <section id="home-view" class="space-y-5">
+
+        <!-- Hero Panel (Lenis Scroll Sink + Optical Glass + Video Loop) -->
+        <div id="home-hero-panel" class="liquid-glass-strong hero-glass-panel liquid-glass-interactive home-stagger p-5 sm:p-8 will-change-transform">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+                <span id="xmas-countdown" style="color: var(--accent-berry);">🎄 A little Christmas magic</span>
+                <span aria-hidden="true">·</span>
+                <span id="time-mood-badge" style="color: var(--accent-pine);">Học vui mùa Noel</span>
+                <span aria-hidden="true">·</span>
+                <span id="home-clock-meta" class="font-mono-num" style="color: var(--ink-muted);">--:--</span>
+              </div>
+
+              <h1 class="font-display text-2xl sm:text-4xl font-bold tracking-tight leading-tight" style="text-wrap: balance;">
+                Mùa Noel này, <span class="italic font-normal" style="color: var(--accent-berry);">mình cùng học</span> nhé! 🎄
+              </h1>
+
+              <!-- Exact Original Greeting (no duplicate marquee below) -->
+              <p id="home-greeting" class="text-sm sm:text-base font-medium leading-relaxed max-w-xl" style="color: var(--ink-secondary);">
+                Merry Christmas! Chúc cậu luôn được yêu thương. ❤️
+              </p>
+
+              <!-- Primary & Secondary CTA -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <button id="btn-start-study" type="button" class="btn-cta-shine px-5 py-3 rounded-2xl bg-gradient-to-r from-[#A63448] to-[#8C283A] text-white font-bold text-sm shadow-lg shadow-[#6B212E]/20 transition cursor-pointer flex items-center justify-between gap-2">
+                  <span id="btn-start-study-label" class="truncate">📖 Vào học Sinh học</span>
+                  <span class="cta-arrow shrink-0" aria-hidden="true">→</span>
+                </button>
+                <button id="btn-start-exam" type="button" class="liquid-pill px-5 py-3 rounded-2xl font-bold text-sm transition cursor-pointer flex items-center justify-between gap-2">
+                  <span>⏱️ Thi thử tính giờ</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+
+              <!-- Quick Study & Tool Actions -->
+              <div class="flex flex-wrap items-center gap-2 pt-0.5">
+                <button id="btn-quick-10" type="button" class="liquid-pill touch-target px-3.5 py-2 rounded-xl font-semibold text-xs transition cursor-pointer inline-flex items-center gap-1.5">
+                  <span>🔥 Nhanh 10 câu</span>
+                </button>
+                <button id="btn-review-wrong" type="button" class="liquid-pill touch-target px-3.5 py-2 rounded-xl font-semibold text-xs transition cursor-pointer inline-flex items-center gap-1.5" style="color: var(--accent-berry);">
+                  <span>🎯 Câu sai (<span id="home-wrong-count" class="font-mono-num">0</span>)</span>
+                </button>
+                <button id="btn-open-search-home" type="button" class="liquid-pill touch-target px-3.5 py-2 rounded-xl font-semibold text-xs transition cursor-pointer inline-flex items-center gap-1.5">
+                  <span>🔍 Tìm nhanh</span>
+                </button>
+                <button id="btn-open-today-home" type="button" class="liquid-pill touch-target px-3.5 py-2 rounded-xl font-semibold text-xs transition cursor-pointer inline-flex items-center gap-1.5" style="color: var(--accent-pine);">
+                  <span>📊 Hôm nay (<span id="home-today-visitors" class="font-mono-num">1</span>)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Clean Unobstructed Video Loop + Compact Snowglobe Row Below -->
+            <div class="lg:col-span-5 flex flex-col gap-2.5">
+              <div class="relative rounded-[22px] overflow-hidden border border-white/45 shadow-xl aspect-[16/10] lg:aspect-[4/3] bg-slate-900">
+                <video
+                  id="hero-noel-video"
+                  class="w-full h-full object-cover transition-opacity duration-300"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="metadata"
+                  poster="/src/assets/images/cozy_christmas_hero_1796485851921.jpg"
+                  aria-label="Video Đêm Noel ấm áp"
+                >
+                  <source src="/src/assets/videos/dem-noel.mp4" type="video/mp4" />
+                </video>
+                <button
+                  id="btn-hero-video-mute"
+                  type="button"
+                  aria-pressed="false"
+                  title="Bật / Tắt âm thanh video"
+                  aria-label="Bật hoặc tắt âm thanh video"
+                  class="absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md border border-white/30 text-white text-xs flex items-center justify-center transition cursor-pointer"
+                >🔇</button>
+              </div>
+
+              <div class="flex items-center justify-between gap-2.5 px-1">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <button id="btn-snowglobe" type="button" class="snowglobe-btn w-11 h-11 sm:w-12 sm:h-12 overflow-hidden" title="Chạm quả cầu tuyết để nhận điều ước ngẫu nhiên">
+                    <img
+                      src="/src/assets/images/christmas_snowglobe_badge_1796485851611.jpg"
+                      alt="Quả cầu tuyết Giáng Sinh"
+                      class="w-full h-full object-cover rounded-full"
+                      referrerPolicy="no-referrer"
+                    />
+                  </button>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold leading-tight truncate">Quả cầu tuyết Noel</p>
+                    <p class="text-[11px] leading-tight truncate" style="color: var(--ink-muted);">Chạm để bung lời chúc ngẫu nhiên</p>
+                  </div>
+                </div>
+                <span class="text-[11px] font-semibold shrink-0" style="color: var(--accent-gold);">✨ Lắc cầu</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overview Stats + Compact Holiday Postcard -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch home-stagger">
+          <div class="lg:col-span-5 grid grid-cols-3 gap-2.5">
+            <div class="liquid-glass p-3.5 text-center flex flex-col justify-center">
+              <span class="text-[11px] font-semibold" style="color: var(--ink-muted);">Đã xong</span>
+              <span id="home-bio-stat" class="font-mono-num text-lg sm:text-xl font-bold mt-0.5">0/105</span>
+            </div>
+            <div class="liquid-glass p-3.5 text-center flex flex-col justify-center">
+              <span class="text-[11px] font-semibold" style="color: var(--ink-muted);">Chính xác</span>
+              <span id="home-stat-pct" class="font-mono-num text-lg sm:text-xl font-bold mt-0.5" style="color: var(--accent-pine);">0%</span>
+            </div>
+            <button id="home-stat-wrong-btn" type="button" class="liquid-glass liquid-glass-interactive p-3.5 text-center flex flex-col justify-center cursor-pointer">
+              <span class="text-[11px] font-semibold" style="color: var(--ink-muted);">Cần ôn lại</span>
+              <span id="home-stat-wrong" class="font-mono-num text-lg sm:text-xl font-bold mt-0.5" style="color: var(--accent-berry);">0</span>
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 liquid-glass liquid-glass-interactive p-4 flex items-center gap-3.5">
+            <button id="wax-seal-btn" type="button" class="wax-seal-btn" title="Chạm dấu sáp để đổi lời chúc" aria-label="Đổi lời chúc Giáng Sinh">
+              <span class="text-lg">❄️</span>
+            </button>
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-gold);">Bưu thiếp Giáng Sinh · Chạm dấu sáp để đổi lời chúc</p>
+              <p id="postcard-wish" aria-live="polite" class="font-display text-sm sm:text-base font-semibold mt-0.5 leading-snug"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-Subject Hub Viewport (Slides smoothly to 6 Biology Lessons) -->
+        <section id="home-hub-viewport" aria-labelledby="subjects-heading" class="relative overflow-x-clip py-1 home-stagger">
+          <!-- View A: All Subjects Grid -->
+          <div id="subjects-hub-view" class="space-y-3">
+            <div class="flex flex-wrap items-end justify-between gap-2 px-1">
+              <div>
+                <h2 id="subjects-heading" class="font-display text-lg sm:text-xl font-bold">Kho Đề Ôn Tập Các Môn</h2>
+                <p class="text-xs sm:text-sm" style="color: var(--ink-secondary);">Chạm vào môn học để mở danh sách bài ôn tập. Các môn mới đang được cập nhật dần.</p>
+              </div>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full liquid-pill" style="color: var(--accent-pine);">1 môn sẵn sàng · 5 môn sắp ra mắt</span>
+            </div>
+
+            <div id="subjects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+
+          <!-- View B: 6 Biology Lesson Bento Cards (Slides in when clicking Sinh học 12) -->
+          <div id="bio-lessons-view" class="hidden space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2.5 px-1">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <button id="btn-back-subjects" type="button" class="liquid-pill touch-target px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 shrink-0">
+                  <span aria-hidden="true">←</span>
+                  <span>Tất cả các môn</span>
+                </button>
+                <div class="min-w-0">
+                  <h2 id="lessons-heading" class="font-display text-lg sm:text-xl font-bold truncate">Chuyên đề Sinh học 12</h2>
+                  <p class="text-xs" style="color: var(--ink-secondary);">6 bài trọng tâm (105 câu) · Vuốt ngang trên điện thoại hoặc chọn nhanh theo Phần.</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button type="button" data-quick-part="p1" class="liquid-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">Phần I (72)</button>
+                <button type="button" data-quick-part="p2" class="liquid-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">Phần II (17)</button>
+                <button type="button" data-quick-part="p3" class="liquid-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">Phần III (16)</button>
+                <button id="btn-open-all-lessons" type="button" class="text-xs sm:text-sm font-bold hover:underline cursor-pointer pl-1" style="color: var(--accent-berry);">
+                  Mở tất cả →
+                </button>
+              </div>
+            </div>
+
+            <div id="lesson-bento-grid" data-lenis-prevent-horizontal class="lesson-rail grid sm:grid-cols-2 lg:grid-cols-3 gap-3 no-scrollbar"></div>
+            <div id="lesson-rail-dots" class="lesson-rail-dots sm:hidden" aria-hidden="true"></div>
+          </div>
+        </section>
+      </section>
+
+      <!-- ==================== VIEW 2: STUDY WORKSPACE ==================== -->
+      <section id="study-view" class="hidden space-y-4">
+
+        <!-- Workspace Top Action Strip with Sliding Pill Indicators -->
+        <div id="study-top-bar" class="liquid-glass px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <button id="btn-back-home" type="button" class="liquid-pill touch-target px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer inline-flex items-center gap-1.5">
+              <span>←</span>
+              <span>Trang chủ</span>
+            </button>
+
+            <div class="liquid-pill sliding-seg-bar text-xs font-semibold">
+              <span id="mode-seg-indicator" class="sliding-seg-indicator bg-emerald-600" aria-hidden="true"></span>
+              <button id="mode-btn-practice" type="button" class="relative z-10 px-3 py-1.5 rounded-lg text-white transition-colors cursor-pointer whitespace-nowrap">Luyện tập</button>
+              <button id="mode-btn-exam" type="button" class="relative z-10 px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap">Thi thử</button>
+            </div>
+
+            <div class="liquid-pill sliding-seg-bar text-xs font-semibold">
+              <span id="view-seg-indicator" class="sliding-seg-indicator bg-rose-600" aria-hidden="true"></span>
+              <button id="view-btn-list" type="button" class="relative z-10 px-3 py-1.5 rounded-lg text-white transition-colors cursor-pointer whitespace-nowrap">Danh sách</button>
+              <button id="view-btn-focus" type="button" class="relative z-10 px-3 py-1.5 rounded-lg transition-colors cursor-pointer whitespace-nowrap">Từng câu</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button id="btn-open-search-study" type="button" class="liquid-pill touch-target px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer inline-flex items-center gap-1">
+              <span>🔍</span>
+              <span class="hidden sm:inline">Tìm nhanh</span>
+            </button>
+            <button id="btn-reset-lesson" type="button" class="liquid-pill touch-target px-3 py-2 rounded-xl text-xs font-semibold transition cursor-pointer" style="color: var(--accent-gold);">
+              ↺ Làm lại phần này
+            </button>
+            <button id="btn-reset-all" type="button" class="touch-target px-3 py-2 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 text-xs font-bold transition cursor-pointer" style="color: var(--accent-berry);">
+              ↻ Đặt lại hết
+            </button>
+          </div>
+        </div>
+
+        <!-- Exam Banner (Thi thử) -->
+        <div id="exam-banner" class="hidden liquid-glass p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-lg font-bold">⏱️</div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-gold);">Chế độ Thi thử</p>
+              <p class="text-xs sm:text-sm" style="color: var(--ink-secondary);">Đáp án và giải thích sẽ hiện sau khi cậu bấm Nộp bài.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <select id="exam-duration-select" class="liquid-pill px-3 py-2 rounded-xl text-xs font-semibold cursor-pointer">
+              <option value="15">15 phút</option>
+              <option value="30" selected>30 phút</option>
+              <option value="45">45 phút</option>
+              <option value="60">60 phút</option>
+            </select>
+            <span id="exam-timer-display" class="font-mono-num text-base sm:text-lg font-bold px-3 py-1.5 rounded-xl bg-amber-500/20" style="color: var(--accent-gold);">30:00</span>
+            <button id="btn-submit-exam" type="button" class="btn-cta-shine px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs sm:text-sm font-bold shadow-md transition cursor-pointer">
+              Nộp bài & Chấm điểm
+            </button>
+          </div>
+        </div>
+
+        <!-- 2-Column Workspace Grid -->
+        <div id="study-workspace-grid" class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_316px] gap-5 items-start">
+
+          <!-- LEFT COLUMN: Filters & Questions -->
+          <div class="space-y-4 min-w-0">
+
+            <!-- Filter Control Deck -->
+            <section id="study-filter-deck" class="liquid-glass p-4 sm:p-5 space-y-3.5">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-pine);">1. Chọn bài học</span>
+                  <label class="inline-flex items-center gap-2 text-xs cursor-pointer select-none" style="color: var(--ink-secondary);">
+                    <input type="checkbox" id="chk-multi-lesson" class="rounded accent-emerald-600 w-4 h-4 cursor-pointer" />
+                    <span>Chọn nhiều bài</span>
+                  </label>
+                </div>
+                <div id="lesson-pills" data-lenis-prevent-horizontal class="filter-rail flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+              </div>
+
+              <div class="h-px bg-black/10 dark:bg-white/15"></div>
+
+              <div>
+                <span class="block text-xs font-bold uppercase tracking-wider mb-2" style="color: var(--accent-gold);">2. Dạng câu hỏi</span>
+                <div id="part-pills" data-lenis-prevent-horizontal class="filter-rail flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+              </div>
+
+              <div class="h-px bg-black/10 dark:bg-white/15"></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm font-medium">
+                  <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                    <input type="checkbox" id="toggle-shuffle-q" class="accent-emerald-600 w-4 h-4 cursor-pointer" />
+                    <span>Trộn câu</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                    <input type="checkbox" id="toggle-shuffle-opt" class="accent-emerald-600 w-4 h-4 cursor-pointer" />
+                    <span>Đảo A/B/C/D</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                    <input type="checkbox" id="toggle-explain" checked class="accent-emerald-600 w-4 h-4 cursor-pointer" />
+                    <span>Giải thích</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer select-none" style="color: var(--accent-berry);">
+                    <input type="checkbox" id="toggle-only-wrong" class="accent-rose-600 w-4 h-4 cursor-pointer" />
+                    <span>Câu sai (<span id="wrong-count" class="font-mono-num">0</span>)</span>
+                  </label>
+                </div>
+
+                <button id="btn-reshuffle-now" type="button" class="liquid-pill px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+                  🔀 Xáo trộn ngay
+                </button>
+              </div>
+            </section>
+
+            <!-- Summary & Focus Bar -->
+            <div id="study-summary-bar" class="flex flex-wrap items-center justify-between gap-2 px-1">
+              <div id="active-filter-summary" class="text-xs sm:text-sm font-semibold"></div>
+              <div id="focus-controls" class="hidden items-center gap-2">
+                <button id="btn-focus-prev" type="button" class="liquid-pill touch-target px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">← Câu trước</button>
+                <span id="focus-counter" class="font-mono-num text-xs font-bold px-2">1 / 1</span>
+                <button id="btn-focus-next" type="button" class="liquid-pill touch-target px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Câu sau →</button>
+              </div>
+            </div>
+
+            <!-- Questions Container -->
+            <div id="questions-container" class="space-y-4"></div>
+
+            <!-- Direct Exam Submit Bar (Shown below card when on last question or all answered in Exam Focus) -->
+            <div id="focus-exam-submit-bar" class="hidden liquid-glass-strong p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-pine);">Hoàn thành bài Thi thử</p>
+                <p id="focus-submit-status" class="text-xs sm:text-sm font-medium mt-0.5" style="color: var(--ink-secondary);">Đã trả lời 0/0 câu</p>
+              </div>
+              <button id="btn-focus-submit-exam" type="button" class="btn-cta-shine min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#1E6B4F] to-[#278260] text-white text-xs sm:text-sm font-bold shadow-lg cursor-pointer whitespace-nowrap">
+                ✅ Nộp bài & Chấm điểm
+              </button>
+            </div>
+
+            <!-- Minimalist Focus Stage Gesture Hint -->
+            <p id="focus-swipe-hint" class="focus-swipe-hint hidden">
+              Vuốt ngang để chuyển câu · Chạm Dynamic Island ở trên để nhảy câu, đổi bài hoặc nộp bài
+            </p>
+
+            <!-- Empty State (Smart copy for Only-Wrong vs Filter mismatch) -->
+            <div id="empty-state" class="hidden liquid-glass p-8 sm:p-10 text-center space-y-3">
+              <div id="empty-state-emoji" class="text-4xl">🎯</div>
+              <h3 id="empty-state-title" class="font-display text-lg font-bold">Không có câu hỏi nào khớp với bộ lọc hiện tại</h3>
+              <p id="empty-state-desc" class="text-sm max-w-md mx-auto" style="color: var(--ink-secondary);">
+                Hãy thử bật thêm phần ôn tập hoặc tắt chế độ "Câu sai" để tiếp tục luyện tập nhé!
+              </p>
+              <button id="btn-reset-filters" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition cursor-pointer">
+                Hiển thị lại tất cả
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Sticky Cozy Sidebar (Desktop) -->
+          <aside id="study-sidebar" class="hidden lg:block sticky top-18 space-y-4">
+            <div class="liquid-glass p-4 text-center space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span style="color: var(--accent-pine);">🎄 Cây thông & Hộp quà</span>
+                <span id="tree-pct-label" class="font-mono-num" style="color: var(--accent-gold);">0%</span>
+              </div>
+              <div id="desktop-tree-mount" class="flex justify-center"></div>
+              <p id="tree-caption" class="text-xs leading-snug" style="color: var(--ink-secondary);">
+                Hoàn thành mỗi bài để thắp sáng tầng thông & mở hộp quà lời chúc!
+              </p>
+            </div>
+
+            <div class="liquid-glass p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold uppercase tracking-wider" style="color: var(--ink-secondary);">Bản đồ câu hỏi</h3>
+                <span id="nav-summary-count" class="font-mono-num text-[11px]" style="color: var(--ink-muted);">0/0</span>
+              </div>
+              <div id="desktop-nav-grid" data-lenis-prevent class="grid grid-cols-6 gap-1.5 max-h-64 overflow-y-auto custom-scrollbar pr-0.5"></div>
+              <div class="flex items-center justify-between text-[10px] pt-1" style="color: var(--ink-muted);">
+                <span>🟢 Đúng</span>
+                <span>🔴 Sai</span>
+                <span>⚪ Chưa làm</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Credit -->
+    <footer class="max-w-6xl mx-auto px-4 pb-8 text-center text-[11px]" style="color: var(--ink-muted);">
+      <span>Đề đóm Giáng Sinh · Học vui mùa Noel · Yuki 🎄</span>
+    </footer>
+  </div>
+
+  <!-- ======================================================================
+       FLOATING ACTION BUTTONS (Tablet/Scroll-Top Only — No Fixed Bottom Bar)
+       ====================================================================== -->
+  <div class="floating-bottom-right fixed right-3 sm:right-4 z-50 flex items-center gap-2">
+    <span class="hidden sm:inline-flex lg:hidden">
+      <button id="btn-mobile-drawer" type="button" class="hidden liquid-glass-strong touch-target px-4 py-2.5 rounded-full text-xs font-bold shadow-xl items-center gap-1.5 cursor-pointer">
+        <span>🎄 Cây thông & Quà</span>
+      </button>
+    </span>
+    <button id="btn-scroll-top" type="button" class="relative liquid-glass-strong w-11 h-11 rounded-full flex items-center justify-center shadow-xl opacity-0 pointer-events-none cursor-pointer" title="Lên đầu trang" aria-label="Lên đầu trang">
+      <svg class="absolute inset-0 w-full h-full -rotate-90 pointer-events-none" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="19.5" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="2" />
+        <circle id="scroll-progress-ring" cx="22" cy="22" r="19.5" fill="none" stroke="var(--accent-blue)" stroke-width="2" stroke-linecap="round" stroke-dasharray="122.52" stroke-dashoffset="122.52" />
+      </svg>
+      <svg class="w-4 h-4 relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M5 15l7-7 7 7"/></svg>
+    </button>
+  </div>
+
+  <!-- Tree Gifts & Question Map Sheet Drawer (Triggered via Dynamic Island or Tablet Pill) -->
+  <div id="mobile-sheet-backdrop" class="mobile-sheet-backdrop"></div>
+  <div id="mobile-sheet" data-lenis-prevent class="mobile-sheet liquid-glass-strong px-4 pb-5 pt-1 space-y-4 overflow-y-auto custom-scrollbar" role="dialog" aria-modal="true" aria-label="Cây thông, hộp quà và bản đồ câu hỏi">
+    <div id="mobile-sheet-handle" class="mobile-sheet-handle" title="Kéo xuống để đóng">
+      <span class="mobile-sheet-handle-bar"></span>
+    </div>
+    <div class="flex items-center justify-between">
+      <h3 class="font-display text-base font-bold">🎄 Cây thông, Quà & Bản đồ</h3>
+      <button id="btn-close-mobile-sheet" type="button" class="liquid-pill touch-target px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer">Đóng</button>
+    </div>
+    <div id="mobile-tree-mount" class="flex justify-center"></div>
+    <p class="text-[11px] text-center" style="color: var(--ink-secondary);">Chạm hộp quà sáng để mở lời chúc Giáng Sinh nhé! 🎁</p>
+    <div id="mobile-nav-grid" class="grid grid-cols-6 gap-2"></div>
+  </div>
+
+  <!-- ======================================================================
+       MODALS: SETUP / QUICK SEARCH / DIAGRAM ZOOM / GIFT WISH / TODAY ANALYTICS / RESULT / CONFIRM
+       ====================================================================== -->
+
+  <!-- Unified Study & Exam Setup Modal (3-Tier Sticky Footer -> Auto Minimalist Focus) -->
+  <div id="setup-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-black/55 p-3 sm:p-4">
+    <div id="setup-modal-card" class="liquid-glass-strong p-0 max-w-lg w-full max-h-[88dvh] flex flex-col overflow-hidden">
+      <!-- Fixed Top Header -->
+      <div class="shrink-0 px-4 sm:px-6 pt-4 pb-3 border-b border-black/10 dark:border-white/15 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h3 class="font-display text-lg sm:text-xl font-bold leading-tight">🎯 Chọn bài & Chế độ học</h3>
+            <p id="setup-mode-hint" class="text-[11px] mt-0.5 truncate" style="color: var(--ink-muted);">Luyện tập: xem đáp án & giải thích ngay trên màn hình Focus.</p>
+          </div>
+          <button id="btn-close-setup" type="button" class="liquid-pill w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold cursor-pointer shrink-0" aria-label="Đóng chọn bài">✕</button>
+        </div>
+
+        <!-- Single-Line Mode Selector -->
+        <div class="liquid-pill sliding-seg-bar w-full text-xs font-bold">
+          <span id="setup-mode-indicator" class="sliding-seg-indicator bg-emerald-600" aria-hidden="true"></span>
+          <button id="setup-mode-practice" type="button" class="relative z-10 py-2 px-3 rounded-lg text-white transition-colors cursor-pointer whitespace-nowrap">✨ Luyện tập</button>
+          <button id="setup-mode-exam" type="button" class="relative z-10 py-2 px-3 rounded-lg transition-colors cursor-pointer whitespace-nowrap">⏱️ Thi thử</button>
+        </div>
+      </div>
+
+      <!-- Scrollable Middle Options -->
+      <div data-lenis-prevent class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-3.5 space-y-3.5 custom-scrollbar">
+        <!-- Lessons -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-pine);">1. Chọn bài học</span>
+            <button id="setup-select-all-lessons" type="button" class="text-xs font-bold hover:underline cursor-pointer" style="color: var(--accent-pine);">Chọn tất cả 6 bài</button>
+          </div>
+          <div id="setup-lesson-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Parts -->
+        <div class="space-y-2">
+          <span class="block text-xs font-bold uppercase tracking-wider" style="color: var(--accent-gold);">2. Chọn dạng câu hỏi</span>
+          <div id="setup-part-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Options -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold pt-1">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none min-h-[36px]">
+            <input id="setup-shuffle-q" type="checkbox" class="accent-emerald-600 w-4 h-4 cursor-pointer" />
+            <span>Trộn thứ tự câu</span>
+          </label>
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none min-h-[36px]">
+            <input id="setup-shuffle-opt" type="checkbox" class="accent-emerald-600 w-4 h-4 cursor-pointer" />
+            <span>Đảo A/B/C/D</span>
+          </label>
+          <label id="setup-wrong-only-wrap" class="inline-flex items-center gap-2 cursor-pointer select-none min-h-[36px]" style="color: var(--accent-berry);">
+            <input id="setup-only-wrong" type="checkbox" class="accent-rose-600 w-4 h-4 cursor-pointer" />
+            <span>Chỉ câu sai</span>
+          </label>
+        </div>
+
+        <!-- Exam Duration (Only when Exam selected) -->
+        <div id="setup-exam-duration-row" class="hidden space-y-2 pt-2 border-t border-black/10 dark:border-white/15">
+          <span class="block text-xs font-bold uppercase tracking-wider" style="color: var(--accent-berry);">3. Thời gian làm bài thi thử</span>
+          <div id="setup-duration-chips" class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-setup-mins="15" class="liquid-pill min-h-[40px] rounded-xl text-xs font-mono-num font-bold cursor-pointer">15 phút</button>
+            <button type="button" data-setup-mins="30" class="liquid-pill min-h-[40px] rounded-xl text-xs font-mono-num font-bold cursor-pointer">30 phút</button>
+            <button type="button" data-setup-mins="45" class="liquid-pill min-h-[40px] rounded-xl text-xs font-mono-num font-bold cursor-pointer">45 phút</button>
+            <button type="button" data-setup-mins="60" class="liquid-pill min-h-[40px] rounded-xl text-xs font-mono-num font-bold cursor-pointer">60 phút</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Always-Visible Footer CTA -->
+      <div class="shrink-0 px-4 sm:px-6 py-3 border-t border-black/10 dark:border-white/15 bg-white/40 dark:bg-black/25 backdrop-blur-md flex items-center justify-between gap-2.5">
+        <span id="setup-count-preview" class="text-xs font-mono-num font-bold truncate" style="color: var(--accent-pine);">Tổng: 105 câu</span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-cancel-setup" type="button" class="liquid-pill min-h-[44px] px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer whitespace-nowrap">Hủy</button>
+          <button id="btn-confirm-setup" type="button" class="btn-cta-shine min-h-[44px] px-4 sm:px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs sm:text-sm font-bold shadow-lg cursor-pointer whitespace-nowrap">
+            ✨ Vào Luyện tập →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Question Search Modal (Ctrl + K) -->
+  <div id="search-modal" class="fixed inset-0 z-[86] hidden items-start sm:items-center justify-center bg-black/50 p-3 pt-16 sm:p-4">
+    <div id="search-modal-card" class="liquid-glass-strong p-4 sm:p-5 max-w-xl w-full space-y-3 max-h-[82dvh] flex flex-col">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="font-display text-base sm:text-lg font-bold">🔍 Tìm nhanh trong 105 câu hỏi</h3>
+        <button id="btn-close-search" type="button" class="liquid-pill w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold cursor-pointer" aria-label="Đóng tìm kiếm">✕</button>
+      </div>
+      <div class="relative">
+        <input id="search-input" type="search" enterkeyhint="search" placeholder="Nhập từ khóa (VD: operon, mã di truyền, đột biến, câu 12)..." class="w-full px-3.5 py-2.5 pr-16 rounded-xl bg-black/10 dark:bg-white/10 border border-black/10 dark:border-white/15 text-sm font-medium focus:outline-none" />
+        <button id="search-clear-btn" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 rounded-lg text-[11px] font-bold opacity-75 hover:opacity-100 cursor-pointer">Xóa</button>
+      </div>
+      <div class="flex items-center justify-between text-[11px]" style="color: var(--ink-muted);">
+        <span id="search-count">Gõ từ khóa để lọc nhanh</span>
+        <span class="hidden sm:inline">Esc để đóng</span>
+      </div>
+      <div id="search-results" data-lenis-prevent class="flex-1 overflow-y-auto custom-scrollbar space-y-2 pr-0.5 min-h-[120px]"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Biology Diagram Lightbox -->
+  <div id="diagram-lightbox" class="fixed inset-0 z-[88] hidden items-center justify-center bg-black/75 p-3 sm:p-6">
+    <div class="liquid-glass-strong p-3 sm:p-4 max-w-3xl w-full space-y-3 flex flex-col max-h-[90dvh]">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs sm:text-sm font-bold">🔬 Phóng to sơ đồ Sinh học</span>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-diagram-zoom-out" type="button" class="liquid-pill w-8 h-8 rounded-full font-bold text-sm cursor-pointer" aria-label="Thu nhỏ">−</button>
+          <span id="diagram-zoom-label" class="font-mono-num text-xs font-bold px-1.5">100%</span>
+          <button id="btn-diagram-zoom-in" type="button" class="liquid-pill w-8 h-8 rounded-full font-bold text-sm cursor-pointer" aria-label="Phóng to">+</button>
+          <button id="btn-diagram-zoom-reset" type="button" class="liquid-pill px-2.5 h-8 rounded-full text-[11px] font-bold cursor-pointer">1:1</button>
+          <button id="btn-close-diagram" type="button" class="w-8 h-8 rounded-full bg-rose-600 text-white font-bold text-xs cursor-pointer" aria-label="Đóng sơ đồ">✕</button>
+        </div>
+      </div>
+      <div id="diagram-stage" class="relative overflow-hidden rounded-2xl bg-white/95 text-slate-900 p-4 sm:p-6 grid place-items-center min-h-[240px] max-h-[68dvh] touch-none select-none cursor-grab"></div>
+      <p class="text-[11px] text-center" style="color: var(--ink-muted);">Chạm đúp để phóng to 2x · Kéo để soi chi tiết · Chạm ngoài hoặc Esc để đóng</p>
+    </div>
+  </div>
+
+  <!-- Tree Gift Box Wish Modal (Always above mobile tree sheet z-[90]) -->
+  <div id="gift-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/50 p-4">
+    <div id="gift-modal-card" class="liquid-glass-strong p-6 sm:p-7 max-w-sm w-full text-center space-y-3.5">
+      <div id="gift-modal-emoji" class="text-5xl">🎁</div>
+      <p id="gift-modal-badge" class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-gold);">Hộp quà Giáng Sinh</p>
+      <h3 id="gift-modal-title" class="font-display text-xl font-bold">Món quà nhỏ cho cậu</h3>
+      <p id="gift-modal-wish" class="text-sm sm:text-base font-medium leading-relaxed" style="color: var(--ink-secondary);"></p>
+      <button id="btn-close-gift" type="button" class="btn-cta-shine w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 text-white font-bold text-sm shadow-md cursor-pointer">
+        Nhận lời chúc 💗
+      </button>
+    </div>
+  </div>
+
+  <!-- Today Visitor & Activity Analytics Modal -->
+  <div id="today-modal" class="fixed inset-0 z-[83] hidden items-center justify-center bg-black/50 p-3 sm:p-4">
+    <div id="today-modal-card" class="liquid-glass-strong p-5 sm:p-6 max-w-lg w-full space-y-4 max-h-[84dvh] flex flex-col">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-display text-lg sm:text-xl font-bold">📊 Hoạt động hôm nay</h3>
+          <p id="today-date-label" class="text-[11px] font-mono-num" style="color: var(--ink-muted);">Đang tải dữ liệu hôm nay...</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-refresh-today" type="button" class="liquid-pill px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">↻ Cập nhật</button>
+          <button id="btn-close-today" type="button" class="liquid-pill w-8 h-8 rounded-full font-bold text-xs cursor-pointer" aria-label="Đóng thống kê hôm nay">✕</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+        <div class="liquid-glass p-2.5">
+          <p class="text-[10px]" style="color: var(--ink-muted);">Người vào web</p>
+          <p id="today-stat-visitors" class="font-mono-num text-lg font-bold" style="color: var(--accent-pine);">0</p>
+        </div>
+        <div class="liquid-glass p-2.5">
+          <p class="text-[10px]" style="color: var(--ink-muted);">Lượt tương tác</p>
+          <p id="today-stat-events" class="font-mono-num text-lg font-bold">0</p>
+        </div>
+        <div class="liquid-glass p-2.5">
+          <p class="text-[10px]" style="color: var(--ink-muted);">Luyện tập</p>
+          <p id="today-stat-study" class="font-mono-num text-lg font-bold" style="color: var(--accent-gold);">0</p>
+        </div>
+        <div class="liquid-glass p-2.5">
+          <p class="text-[10px]" style="color: var(--ink-muted);">Thi / Nộp bài</p>
+          <p id="today-stat-exam" class="font-mono-num text-lg font-bold" style="color: var(--accent-berry);">0</p>
+        </div>
+      </div>
+
+      <div id="today-top-lessons" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+
+      <div class="flex-1 overflow-y-auto custom-scrollbar space-y-1.5 pr-0.5 min-h-[120px]" id="today-activity-feed" data-lenis-prevent></div>
+    </div>
+  </div>
+
+  <!-- Congrats / Visual Exam Result Modal with Wrong-Question Jump -->
+  <div id="result-modal" class="fixed inset-0 z-[84] hidden items-center justify-center bg-black/45 p-4">
+    <div id="result-modal-card" class="liquid-glass-strong p-6 sm:p-7 max-w-md w-full text-center space-y-4 max-h-[86dvh] overflow-y-auto custom-scrollbar">
+      <div id="result-emoji" class="text-5xl">🎄</div>
+      <h3 id="result-title" class="font-display text-2xl font-bold">Giỏi quá!</h3>
+      <p id="result-subtitle" class="text-sm leading-relaxed" style="color: var(--ink-secondary);">Noel này chắc chắn điểm cao nha ❄️</p>
+      <div id="result-breakdown" class="hidden grid grid-cols-3 gap-2 text-xs pt-1"></div>
+      <div id="result-wrong-wrap" class="hidden text-left space-y-2 pt-1 border-t border-black/10 dark:border-white/15">
+        <p class="text-xs font-bold" style="color: var(--accent-berry);">Nhảy nhanh tới câu sai / chưa làm:</p>
+        <div id="result-wrong-list" class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto custom-scrollbar"></div>
+      </div>
+      <div class="flex items-center justify-center gap-2.5 pt-2">
+        <button id="btn-close-result" type="button" class="btn-cta-shine px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 text-white font-bold text-sm shadow-md cursor-pointer">
+          Tiếp tục học
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-[88] hidden items-center justify-center bg-black/45 p-4">
+    <div id="confirm-modal-card" class="liquid-glass-strong p-6 max-w-sm w-full space-y-4">
+      <h3 id="confirm-title" class="font-display text-lg font-bold">Xác nhận</h3>
+      <p id="confirm-message" class="text-sm leading-relaxed" style="color: var(--ink-secondary);"></p>
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button id="btn-confirm-cancel" type="button" class="liquid-pill px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">Ở lại</button>
+        <button id="btn-confirm-ok" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold shadow-sm cursor-pointer">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-Device Onboarding Guide Modal -->
+  <div id="onboarding-modal" class="fixed inset-0 z-[91] hidden items-center justify-center bg-black/55 p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
+    <div id="onboarding-modal-card" class="liquid-glass-strong p-0 max-w-lg w-full max-h-[88dvh] flex flex-col overflow-hidden">
+      <div class="shrink-0 px-5 pt-4 pb-3 border-b border-black/10 dark:border-white/15 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent-gold);">Chào mừng đến với</p>
+          <h3 id="onboarding-title" class="font-display text-lg sm:text-xl font-bold leading-tight">🎄 Hướng dẫn sử dụng nhanh</h3>
+        </div>
+        <button id="btn-close-onboarding" type="button" class="liquid-pill w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold cursor-pointer shrink-0" aria-label="Đóng hướng dẫn">✕</button>
+      </div>
+
+      <div data-lenis-prevent class="flex-1 min-h-0 overflow-y-auto px-5 py-4 space-y-3 custom-scrollbar text-xs sm:text-sm">
+        <div class="liquid-glass p-3.5 flex items-start gap-3">
+          <span class="text-xl shrink-0">📚</span>
+          <div>
+            <p class="font-bold">1. Kho đề theo môn học</p>
+            <p class="mt-0.5 leading-relaxed" style="color: var(--ink-secondary);">Chạm vào hộp <strong>Sinh học 12</strong> để mở 6 chuyên đề (105 câu). Các môn Toán, Lí, Hóa, Văn, Anh đang được cập nhật dần.</p>
+          </div>
+        </div>
+        <div class="liquid-glass p-3.5 flex items-start gap-3">
+          <span class="text-xl shrink-0">⏱️</span>
+          <div>
+            <p class="font-bold">2. Luyện tập & Thi thử</p>
+            <p class="mt-0.5 leading-relaxed" style="color: var(--ink-secondary);"><strong>Luyện tập</strong> xem đáp án & giải thích ngay; <strong>Thi thử</strong> ẩn đáp án tới khi cậu bấm <strong>Nộp bài</strong> ngay bên dưới câu cuối hoặc khi làm xong hết.</p>
+          </div>
+        </div>
+        <div class="liquid-glass p-3.5 flex items-start gap-3">
+          <span class="text-xl shrink-0">✨</span>
+          <div>
+            <p class="font-bold">3. Thẻ Focus & Dynamic Island</p>
+            <p class="mt-0.5 leading-relaxed" style="color: var(--ink-secondary);">Vuốt ngang để chuyển câu, hoặc chạm thanh <strong>Dynamic Island</strong> phía trên để bật nhạc, hẹn giờ Pomodoro và nhảy câu nhanh.</p>
+          </div>
+        </div>
+        <div class="liquid-glass p-3.5 flex items-start gap-3">
+          <span class="text-xl shrink-0">🎁</span>
+          <div>
+            <p class="font-bold">4. Quà Noel & Quả cầu tuyết</p>
+            <p class="mt-0.5 leading-relaxed" style="color: var(--ink-secondary);">Chạm <strong>Quả cầu tuyết</strong> dưới video để thả lời chúc ngẫu nhiên, và làm đúng hết từng bài để mở hộp quà trên cây thông nha!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="shrink-0 px-5 py-3.5 border-t border-black/10 dark:border-white/15 bg-white/40 dark:bg-black/25 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs font-semibold min-h-[36px]">
+          <input id="chk-onboarding-never" type="checkbox" class="accent-[#1E6B4F] w-4 h-4 rounded cursor-pointer" />
+          <span>Không hiện lại nữa</span>
+        </label>
+        <button id="btn-start-onboarding" type="button" class="btn-cta-shine min-h-[44px] px-5 py-2 rounded-xl bg-gradient-to-r from-[#1E6B4F] to-[#278260] text-white text-xs sm:text-sm font-bold shadow-lg cursor-pointer whitespace-nowrap">
+          Bắt đầu học ngay →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/vendor/gsap/gsap.min.js"></script>
+  <script src="/vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="/vendor/gsap/ScrollToPlugin.min.js"></script>
+  <script src="/vendor/gsap/CustomEase.min.js"></script>
+  <script src="/vendor/lenis/lenis.min.js"></script>
+  <script src="/questions-data.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
